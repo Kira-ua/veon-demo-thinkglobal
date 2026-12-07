@@ -9,6 +9,8 @@ import {
   TELEGRAM, VIBER, EMAIL_MAIN, EMAIL_DOCS, SOON,
   formats, hours, hh, lessonsByDay, days, socials, faq,
 } from "../data/school";
+const BASE = import.meta.env.BASE_URL;
+const B = BASE.endsWith("/") ? BASE : BASE + "/";
 
 const title = "Онлайн-школа 1–11 клас з документом державного зразка | ThinkGlobal";
 const description = "Онлайн-школа 1–11 класів: повний день, друга зміна, вільне відвідування або без вчителя. Документ державного зразка. Перший тиждень без оплати.";
@@ -59,16 +61,16 @@ const jsonLd = [
 <Base lang="uk" title={title} description={description}>
   <Fragment slot="head">
     <script src="../scripts/page.ts"></script>
-    <link rel="preload" href="/fonts/FixelDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${B}fonts/FixelDisplay-Bold.woff2`} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#F7F6FB" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${B}favicon.svg`} type="image/svg+xml" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
 
   <header class="site-header" slot="header" data-rec="R-008">
     <div class="container site-header__in">
       <a class="logo" href="#top" aria-label="ThinkGlobal — на початок сторінки">
-        <img src="/logo.svg" alt="ThinkGlobal" width="171" height="46" />
+        <img src={`${B}logo.svg`} alt="ThinkGlobal" width="171" height="46" />
       </a>
       <nav class="nav" aria-label="Головне меню">
         <ul class="nav__list">
@@ -395,7 +397,7 @@ const jsonLd = [
     <div class="container">
       <div class="grid footer__grid">
         <div class="footer__brand">
-          <a class="logo" href="#top" aria-label="ThinkGlobal — на початок сторінки"><img src="/logo.svg" alt="ThinkGlobal" width="171" height="46" loading="lazy" /></a>
+          <a class="logo" href="#top" aria-label="ThinkGlobal — на початок сторінки"><img src={`${B}logo.svg`} alt="ThinkGlobal" width="171" height="46" loading="lazy" /></a>
           <p class="muted footer__legal">Даний сайт не є сайтом закладу. Документ про освіту видає Приватний заклад освіти «СІНКГЛОБАЛ», ЄДРПОУ 41402059.</p>
         </div>
         <div class="footer__col">
