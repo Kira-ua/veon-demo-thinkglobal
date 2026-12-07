@@ -1,0 +1,51 @@
+---
+// «Шкала часу» 08:00–21:00 (concept §8.12 p.4). Horizontal; spans the full container so the track
+// always starts at grid column 2 — 08:00 sits on the same vertical in every block.
+import { hours, hh } from "../data/school";
+
+export interface ScaleSeg { s: number; e: number; }
+export interface ScaleRow {
+  key?: string;            // text in grid column 1 (short)
+  label?: string;          // text above the bar, starts at the bar
+  note?: string;           // muted text after the label
+  segments: ScaleSeg[];
+  tone?: "time" | "dash" | "hatch" | "rule";
+  id?: string;
+}
+interface Props { rows: ScaleRow[]; now?: boolean; mini?: boolean; class?: string; caption?: string; animate?: boolean; }
+const { rows, now = false, mini = false, class: cls, caption, animate = false } = Astro.props;
+const first = (r: ScaleRow) => Math.min(...r.segments.map((x) => x.s));
+---
+<figure class:list={["scale", { "scale--mini": mini, "scale--anim": animate }, cls]} data-reveal={animate ? "" : undefined} data-now-scope={now ? "" : undefined}>
+  {caption && <figcaption class="scale__cap">{caption}</figcaption>}
+  <div class="scale__axis" aria-hidden="true">
+    {hours.map((h) => (
+      <span class:list={["scale__tick", { "t2": h % 2 === 0, "t4": h % 4 === 0 }]} style={`--h:${h}`}>{hh(h)}</span>
+    ))}
+  </div>
+  <ul class="scale__rows">
+    {rows.map((r, i) => (
+      <li class="scale__row" data-row={r.id} style={`--i:${i}`}>
+        {r.key && <span class="scale__key">{r.key}</span>}
+        <div class="scale__track">
+          {r.label && (
+            <p class="scale__label" style={`--s:${first(r)}`}>
+              <span class="scale__name">{r.label}</span>
+              {r.note && <span class="scale__note">{r.note}</span>}
+            </p>
+          )}
+          <div class="scale__lane">
+            {r.segments.map((x) => (
+              <span class:list={["bar", `bar--${r.tone ?? "time"}`]} style={`--s:${x.s};--e:${x.e}`}></span>
+            ))}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+  {now && (
+    <div class="scale__nowlayer" aria-hidden="true">
+      <span class="now"><span class="now__text" data-now-text></span></span>
+    </div>
+  )}
+</figure>

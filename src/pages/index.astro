@@ -1,0 +1,433 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Scale from "../components/Scale.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/site.css";
+import {
+  TELEGRAM, VIBER, EMAIL_MAIN, EMAIL_DOCS, SOON,
+  formats, hours, hh, lessonsByDay, days, socials, faq,
+} from "../data/school";
+
+const title = "Онлайн-школа 1–11 клас з документом державного зразка | ThinkGlobal";
+const description = "Онлайн-школа 1–11 класів: повний день, друга зміна, вільне відвідування або без вчителя. Документ державного зразка. Перший тиждень без оплати.";
+
+const nav = [
+  { href: "#pidbir", text: "Підібрати формат" },
+  { href: "#formaty", text: "Формати і ціни" },
+  { href: "#den", text: "День навчання" },
+  { href: "#lviv", text: "Львів" },
+  { href: "#dokument", text: "Документ" },
+  { href: "#kontakty", text: "Контакти" },
+];
+
+const heroRows = [
+  { id: "full", label: "Повний день · 09:00–15:00", note: "6 800 / 7 960 ₴", segments: [{ s: 9, e: 15 }] },
+  { id: "free", label: "Вільне відвідування · 14:00–16:00", note: "2 200 ₴", segments: [{ s: 14, e: 16 }] },
+  { id: "second", label: "Друга зміна · 15:00–17:00 або 17:00–20:00", note: "4 500 ₴ за 40 уроків", segments: [{ s: 15, e: 17 }, { s: 17, e: 20 }] },
+  { id: "self", label: "Без вчителя · у зручний час", segments: [{ s: 8, e: 21 }], tone: "dash" as const },
+];
+
+const situations = [
+  { id: "online", text: "Переходимо на онлайн повністю" },
+  { id: "school", text: "Дитина ходить у звичайну школу" },
+  { id: "abroad", text: "Живемо за кордоном" },
+  { id: "doc", text: "Потрібен лише документ" },
+  { id: "nmt", text: "Готуємось до НМТ" },
+];
+const grades = Array.from({ length: 11 }, (_, i) => i + 1);
+const miniRows = formats.map((f) => ({ id: f.id, key: f.name, segments: f.segments, tone: f.flexible ? ("dash" as const) : ("rule" as const) }));
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: "ThinkGlobal",
+    legalName: "Приватний заклад освіти «СІНКГЛОБАЛ»",
+    email: EMAIL_MAIN,
+    address: { "@type": "PostalAddress", postalCode: "03191", addressLocality: "Київ", streetAddress: "вул. Василя Касіяна 2/1", addressCountry: "UA" },
+    sameAs: socials.map((s) => s.url),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <script src="../scripts/page.ts"></script>
+    <link rel="preload" href="/fonts/FixelDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F7F6FB" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <header class="site-header" slot="header" data-rec="R-008">
+    <div class="container site-header__in">
+      <a class="logo" href="#top" aria-label="ThinkGlobal — на початок сторінки">
+        <img src="/logo.svg" alt="ThinkGlobal" width="171" height="46" />
+      </a>
+      <nav class="nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          {nav.map((n) => <li><a class="nav__link" href={n.href}>{n.text}</a></li>)}
+        </ul>
+      </nav>
+      <div class="site-header__aside">
+        <FutureLink note={SOON} class="quiet-link nav-wide">Увійти</FutureLink>
+        <FutureLink note={SOON} class="quiet-link nav-wide" >RU</FutureLink>
+        <a class="btn btn--primary btn--sm" href={TELEGRAM} rel="noopener" data-rec="R-003,G-R007,MA-R007,S-R011">
+          <Icon name="telegram" /><span class="hide-xs">Пробний тиждень</span><span class="show-xs">Telegram</span>
+        </a>
+        <details class="menu">
+          <summary class="menu__btn" aria-label="Меню"><span class="menu__bars" aria-hidden="true"></span><span class="menu__txt">Меню</span></summary>
+          <div class="menu__panel">
+            <a class="btn btn--primary btn--block" href={TELEGRAM} rel="noopener">
+              <Icon name="telegram" /><span class="lbl-long">Почати пробний тиждень у Telegram</span><span class="lbl-short">Пробний тиждень у Telegram</span>
+            </a>
+            <ul class="menu__list">
+              {nav.map((n) => <li><a class="menu__link" href={n.href}>{n.text}</a></li>)}
+            </ul>
+            <div class="menu__quiet">
+              <FutureLink note={SOON} class="quiet-link">Увійти</FutureLink>
+              <FutureLink note={SOON} class="quiet-link">RU</FutureLink>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Перший екран -->
+  <Section id="top" rec="R-005,SP-R005,SP-R006" class="hero">
+    <div class="container">
+      <div class="grid hero__grid">
+        <h1 class="hero__title">Онлайн-школа <span class="nowrap">1–11</span> класів — зранку, після уроків або у своєму темпі</h1>
+        <p class="hero__lead lead">Документ державного зразка — через ліцензований заклад освіти ПЗО «СІНКГЛОБАЛ». Перший тиждень — без оплати.</p>
+        <div class="hero__actions" data-rec="R-003,G-R007,MA-R007,S-R011">
+          <div class="cta">
+            <a class="btn btn--primary btn--lg" href={TELEGRAM} rel="noopener" data-hero-cta>
+              <Icon name="telegram" /><span class="lbl-long">Почати пробний тиждень у Telegram</span><span class="lbl-short">Пробний тиждень у Telegram</span>
+            </a>
+            <p class="cta__note">Відкриється Telegram-бот · пишіть 24×7</p>
+          </div>
+          <a class="btn btn--ghost btn--lg" href="#pidbir">Підібрати формат</a>
+        </div>
+      </div>
+
+      <div class="hero__day">
+        <Scale rows={heroRows} now animate class="scale--hero only-wide" caption="Формати ThinkGlobal у дні вашої родини, час за Києвом" />
+
+        <figure class="vday only-narrow" data-reveal data-now-scope aria-label="Формати ThinkGlobal у дні, час за Києвом">
+          <figcaption class="scale__cap">Формати у дні, час за Києвом</figcaption>
+          <div class="vday__grid">
+            <div class="vday__axis" aria-hidden="true">
+              {hours.map((h) => <span class:list={["vday__tick", { t2: h % 2 === 0 }]} style={`--h:${h}`}>{hh(h)}</span>)}
+            </div>
+            <div class="vday__lane">
+              <span class="vbar" style="--s:9;--e:15"><b>Повний день</b> 09:00–15:00</span>
+              <span class="vbar" style="--s:15;--e:17"><b>Друга зміна</b> 15:00–17:00</span>
+              <span class="vbar" style="--s:17;--e:20"><b>Друга зміна</b> 17:00–20:00</span>
+            </div>
+            <div class="vday__lane">
+              <span class="vbar" style="--s:14;--e:16"><b>Вільне відвідування</b> 14:00–16:00</span>
+            </div>
+            <div class="vday__lane">
+              <span class="vbar vbar--dash" style="--s:8;--e:21"><b>Без вчителя</b> у зручний час</span>
+            </div>
+            <div class="vday__nowlayer" aria-hidden="true"><span class="now now--v"><span class="now__text" data-now-text></span></span></div>
+          </div>
+        </figure>
+
+        <p class="hero__note" data-now-fallback>Заняття у форматі «Повний день» починаються о 09:00.</p>
+        <p class="hero__geo" data-rec="R-001,G-R004,MA-R004">Навчання онлайн з будь-якого міста України та з-за кордону — зокрема зі Львова.</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 2. Підбір -->
+  <Section id="pidbir" rec="R-006" class="section pidbir">
+    <div class="container grid">
+      <div class="pidbir__head">
+        <h2>Підберіть формат під ваш день</h2>
+        <p class="lead muted">Оберіть ситуацію родини і клас — покажемо формат, ціну за 4 тижні та час уроків.</p>
+      </div>
+      <div class="pidbir__form" data-picker>
+        <fieldset class="choice">
+          <legend class="choice__legend">Ваша ситуація</legend>
+          <div class="choice__list">
+            {situations.map((s, i) => (
+              <label class="opt">
+                <input type="radio" name="situation" value={s.id} checked={i === 0} />
+                <span>{s.text}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend class="choice__legend">Клас</legend>
+          <div class="chips">
+            {grades.map((g) => (
+              <label class="chip">
+                <input type="radio" name="grade" value={g} checked={g === 1} />
+                <span>{g}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+      <div class="pidbir__result" aria-live="polite">
+        <article class="result" data-result data-format="full">
+          <h3 class="result__name" data-slot="name">Повний день</h3>
+          <p class="result__price"><span class="num" data-slot="price">6 800 ₴</span> <span class="muted" data-slot="unit">за 4 тижні · 64 уроки</span></p>
+          <p class="result__time" data-slot="time">Уроки 09:00–15:00, 1 клас</p>
+          <p class="result__extra muted" data-slot="extra">+ Документ про освіту — 4 900 ₴ за клас, додається до будь-якого формату.</p>
+          <Scale rows={miniRows} mini class="result__scale" />
+          <div class="result__actions">
+            <a class="btn btn--primary" href={TELEGRAM} rel="noopener"><Icon name="telegram" /><span class="lbl-long">Почати пробний тиждень у Telegram</span><span class="lbl-short">Пробний тиждень у Telegram</span></a>
+            <a class="text-link" href="#formaty">Порівняти всі формати</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. Формати і ціни -->
+  <Section id="formaty" rec="R-006" class="section formaty">
+    <div class="container">
+      <div class="grid section__head">
+        <h2>Формати і ціни</h2>
+        <p class="muted section__sub">Ціни на 2026-27 н. р. за 4 тижні. Ви платите за проведені уроки, а не за канікули, вихідні та свята.</p>
+      </div>
+      <div class="board">
+        <div class="board__axis" aria-hidden="true">
+          <span class="board__axis-key">Час</span>
+          <div class="board__ticks">
+            {hours.map((h) => <span class:list={["scale__tick", { t2: h % 2 === 0, t4: h % 4 === 0 }]} style={`--h:${h}`}>{hh(h)}</span>)}
+          </div>
+        </div>
+        <ul class="board__list">
+          {formats.map((f) => (
+            <li class="frow">
+              <div class="frow__title">
+                <h3 class="frow__name">{f.name}</h3>
+                <p class="frow__grades muted">{f.grades}</p>
+              </div>
+              <p class="frow__ideal">{f.ideal}</p>
+              <div class="frow__price">
+                <p class:list={["num frow__sum", { "frow__sum--soft": f.flexible }]}>{f.price}</p>
+                <p class="muted frow__unit"><span>{f.priceNote}</span>{f.lessons && <span>{f.lessons}</span>}</p>
+              </div>
+              <div class="frow__act">
+                <a class="btn btn--ghost btn--sm" href={TELEGRAM} rel="noopener"><Icon name="telegram" />Telegram</a>
+                <FutureLink note={SOON} class="quiet-link">Детальніше</FutureLink>
+              </div>
+              <div class="frow__time">
+                <div class="frow__track">
+                  {f.segments.map((x) => <span class:list={["bar", f.flexible ? "bar--dash" : "bar--time"]} style={`--s:${x.s};--e:${x.e}`}></span>)}
+                </div>
+                <p class="frow__when num" style={`--s:${Math.min(...f.segments.map((x) => x.s))}`}>{f.time}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="grid addons">
+        <div class="addon addon--doc">
+          <h3>Документ про освіту</h3>
+          <p class="num addon__sum">4 900 ₴ <span class="muted">за клас</span></p>
+          <p>Екстернат, 1–11 класи. Додається до будь-якого формату.</p>
+        </div>
+        <div class="addon">
+          <h3>Репетитор / НМТ</h3>
+          <p class="num addon__sum">1 680 ₴ <span class="muted">за 8 уроків</span></p>
+          <p>Мінігрупи до 5 учнів: українська мова, математика, англійська (1–11 кл.), історія України (9–11 кл.).</p>
+          <FutureLink note={SOON} class="quiet-link">Рейтинг НМТ і методика</FutureLink>
+        </div>
+        <div class="addon addon--terms">
+          <h3>Умови оплати</h3>
+          <ul class="ticks">
+            <li>Перший тиждень — без оплати</li>
+            <li>Оплата з балансу від 1 ₴, списання за проведені уроки</li>
+            <li>Реферальний бонус 1 000 ₴ — обом</li>
+          </ul>
+          <FutureLink note={SOON} class="quiet-link">Стипендіальна програма 10–11 кл.</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. День навчання -->
+  <Section id="den" rec="R-009" class="section den">
+    <div class="container grid">
+      <div class="den__head">
+        <h2>Як виглядає день навчання</h2>
+        <p class="muted">Реальний розклад: 1 клас, формат «Повний день», 2026-27 н. р. Розклад інших класів — у Telegram.</p>
+      </div>
+      <div class="den__day" data-day>
+        <div class="days" role="group" aria-label="День тижня">
+          {days.map((d, i) => (
+            <button type="button" class="day-btn" data-day-btn={d.id} aria-pressed={i === 0 ? "true" : "false"}>
+              <span aria-hidden="true">{d.short}</span><span class="visually-hidden">{d.full}</span>
+            </button>
+          ))}
+        </div>
+        {days.map((d, i) => (
+          <ol class="lessons" data-day-list={d.id} aria-label={`${d.full}, 1 клас`} hidden={i !== 0}>
+            {lessonsByDay[d.id].map((l, j) => (
+              <li class="lesson" style={`--j:${j}`} data-t={l.t}>
+                <span class="lesson__t num">{l.t}</span>
+                <span class="lesson__s">{l.subject}</span>
+              </li>
+            ))}
+          </ol>
+        ))}
+      </div>
+      <aside class="den__parents">
+        <h3>Що бачать батьки</h3>
+        <ul class="facts">
+          <li><b>Застосунок ThinkGlobal для батьків</b> — баланс, оцінки, відвідуваність. App Store і Google Play.</li>
+          <li><b>Живі уроки в Microsoft Teams</b> і доступ до записів уроків.</li>
+          <li><b>Персональний куратор</b> і звітність про успішність.</li>
+          <li><b>Група до 12 учнів</b>, оцінювання знань учителем щоуроку.</li>
+        </ul>
+      </aside>
+    </div>
+  </Section>
+
+  <!-- 5. Львів -->
+  <Section id="lviv" rec="R-001,G-R004,MA-R004" class="section lviv">
+    <div class="container">
+      <div class="grid lviv__grid">
+        <div class="lviv__text">
+          <h2>Зі Львова — онлайн</h2>
+          <p class="lead">Навчання повністю онлайн, без прив’язки до міста. Якщо зранку дитина у своїй школі, «Друга зміна» додає уроки після обіду.</p>
+          <p class="muted">Документ про освіту видає ліцензований ПЗО «СІНКГЛОБАЛ».</p>
+          <FutureLink note={SOON} class="quiet-link">Онлайн-школа для Львова</FutureLink>
+        </div>
+      </div>
+      <Scale class="lviv__scale" rows={[
+        { id: "own", label: "Уроки у вашій школі", segments: [{ s: 8, e: 14.5 }], tone: "hatch" },
+        { id: "second", label: "Друга зміна · 15:00–17:00 або 17:00–20:00", note: "4 500 ₴ за 40 уроків", segments: [{ s: 15, e: 17 }, { s: 17, e: 20 }] },
+      ]} />
+      <a class="btn btn--primary lviv__cta" href={TELEGRAM} rel="noopener"><Icon name="telegram" />Запитати в Telegram</a>
+    </div>
+  </Section>
+
+  <!-- 6. Документ -->
+  <Section id="dokument" rec="R-007" class="section dokument">
+    <div class="container grid">
+      <div class="dok__head">
+        <h2>Документ і ліцензія</h2>
+        <p class="dok__lead">Документ про освіту державного зразка видає заклад освіти — не бренд.</p>
+      </div>
+      <dl class="dok__facts">
+        <div><dt>Заклад</dt><dd>Приватний заклад освіти «СІНКГЛОБАЛ»</dd></div>
+        <div><dt>ЄДРПОУ</dt><dd class="num">41402059</dd></div>
+        <div><dt>Ліцензія</dt><dd>Ліцензований заклад з 2017 року</dd></div>
+        <div><dt>Реєстр</dt><dd>ЄДЕБО: тип «школа», м. Київ</dd></div>
+      </dl>
+      <div class="dok__ext">
+        <h3>Екстернат</h3>
+        <ul class="ticks ticks--field">
+          <li>Зарахування онлайн + пошта</li>
+          <li>1 контрольна на рік, 100% онлайн</li>
+          <li>Допоможемо з документами, якщо ви за кордоном</li>
+          <li>Можна завершити 2 класи за 1 рік (кожен клас оплачується окремо)</li>
+        </ul>
+        <p class="dok__mail">Питання щодо документів: <a href={`mailto:${EMAIL_DOCS}`}>{EMAIL_DOCS}</a></p>
+        <div class="dok__soon">
+          <FutureLink note={SOON} class="quiet-link">Ліцензії</FutureLink>
+          <FutureLink note={SOON} class="quiet-link">Екстернат</FutureLink>
+          <FutureLink note={SOON} class="quiet-link">Відгуки батьків</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. Питання -->
+  <Section id="pytannia" class="section pytannia">
+    <div class="container grid">
+      <h2 class="faq__title">Питання батьків</h2>
+      <div class="faq">
+        {faq.map((f, i) => (
+          <details class="faq__item" open={i === 0}>
+            <summary><h3 class="faq__q">{f.q}</h3></summary>
+            <p class="faq__a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 8. Контакти -->
+  <Section id="kontakty" rec="R-002" class="section kontakty">
+    <div class="container">
+      <div class="grid kontakty__grid">
+        <div class="kontakty__main" data-rec="R-003,G-R007,MA-R007,S-R011">
+          <h2>Почніть з пробного тижня</h2>
+          <p class="lead">Перший тиждень — без оплати. Напишіть у Telegram-бот — він на зв’язку 24×7.</p>
+          <div class="cta">
+            <a class="btn btn--primary btn--lg" href={TELEGRAM} rel="noopener"><Icon name="telegram" /><span class="lbl-long">Почати пробний тиждень у Telegram</span><span class="lbl-short">Пробний тиждень у Telegram</span></a>
+            <p class="cta__note">Відкриється Telegram-бот · пишіть 24×7</p>
+          </div>
+        </div>
+        <ul class="channels">
+          <li><span class="channels__k">Telegram</span><a href={TELEGRAM} rel="noopener">t.me/thg24_bot</a></li>
+          <li><span class="channels__k">Viber</span><a href={VIBER}>thg24</a></li>
+          <li><span class="channels__k">E-mail</span><a href={`mailto:${EMAIL_MAIN}`}>{EMAIL_MAIN}</a></li>
+          <li><span class="channels__k">Документи</span><a href={`mailto:${EMAIL_DOCS}`}>{EMAIL_DOCS}</a></li>
+          <li><span class="channels__k">Адреса ПЗО</span><span>03191, м. Київ, вул. Василя Касіяна 2/1</span></li>
+        </ul>
+      </div>
+      <Scale class="kontakty__scale" caption="Коли ми на зв’язку, час за Києвом" rows={[
+        { id: "bot", label: "Telegram-бот", note: "24×7", segments: [{ s: 8, e: 21 }] },
+        { id: "wd", label: "Пн–Пт · 09:00–20:00", segments: [{ s: 9, e: 20 }] },
+        { id: "sat", label: "Сб · 10:00–20:00", segments: [{ s: 10, e: 20 }] },
+      ]} />
+    </div>
+  </Section>
+
+  <footer id="footer" class="site-footer" slot="footer">
+    <div class="container">
+      <div class="grid footer__grid">
+        <div class="footer__brand">
+          <a class="logo" href="#top" aria-label="ThinkGlobal — на початок сторінки"><img src="/logo.svg" alt="ThinkGlobal" width="171" height="46" loading="lazy" /></a>
+          <p class="muted footer__legal">Даний сайт не є сайтом закладу. Документ про освіту видає Приватний заклад освіти «СІНКГЛОБАЛ», ЄДРПОУ 41402059.</p>
+        </div>
+        <div class="footer__col">
+          <h2 class="footer__h">Формати</h2>
+          <ul>
+            {formats.map((f) => <li><FutureLink note={SOON}>{f.name}</FutureLink></li>)}
+            <li><FutureLink note={SOON}>Репетитор / НМТ</FutureLink></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2 class="footer__h">Школа</h2>
+          <ul>
+            <li><FutureLink note={SOON}>Про нас</FutureLink></li>
+            <li><FutureLink note={SOON}>Ліцензії</FutureLink></li>
+            <li><FutureLink note={SOON}>Корпоративний пакет</FutureLink></li>
+            <li><FutureLink note={SOON}>Стипендіальна програма</FutureLink></li>
+            <li><FutureLink note={SOON}>Літня школа</FutureLink></li>
+            <li><FutureLink note={SOON}>Політика конфіденційності</FutureLink></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2 class="footer__h">Соцмережі</h2>
+          <ul>
+            {socials.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="actionbar" data-actionbar data-rec="R-004,G-R006,MA-R006,S-R011" slot="footer">
+    <a class="btn btn--primary actionbar__main" href={TELEGRAM} rel="noopener"><Icon name="telegram" />Пробний тиждень</a>
+    <a class="btn btn--ghost actionbar__alt" href={VIBER}>Viber</a>
+  </div>
+</Base>

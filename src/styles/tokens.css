@@ -1,0 +1,78 @@
+/* Hallmark · shape: timeline-led single page · genre: modern-minimal · theme: custom · job: join (a class: пробний тиждень) · idea: "Школа, яка вміщується у день вашої родини — формати як смуги уроків на шкалі 08:00–21:00" · vibe: "ясно, по-шкільному точно, спокійно, по-українськи"
+ * paper: #F7F6FB · accent: #E60000 · display: Fixel Display · body: Fixel Text · hero: H1 і дія над шкалою дня на всю ширину з позначкою «зараз» · nav: світла шапка, 6 якорів + Telegram · footer: світлий paper-2 з посиланнями й застереженням · imagery: none (логотип клієнта) · signature: червона позначка «зараз» на зелених смугах уроків
+ * axes: light/grotesk-sans/warm · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (expression), the day scale carries the idea through 5 sections with one fixed axis 08:00–21:00 */
+/* Hallmark · answer 7b · #FFFFFF is the concept on-accent token (§8.3): only text on the brand red #E60000 (4.81:1), never a surface. */
+/* Client design tokens: from design/concept.md §8.3–8.5, 8.12 (veon-concept colors, fonts). */
+
+@font-face { font-family: "Fixel Display"; src: url("/fonts/FixelDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("/fonts/FixelText-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("/fonts/FixelText-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* Metric fallback: keeps line boxes close to Fixel while the woff2 loads (CLS). */
+@font-face { font-family: "Fixel Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Roboto"); size-adjust: 103%; ascent-override: 94%; descent-override: 24%; line-gap-override: 0%; }
+
+:root {
+  /* Colour roles */
+  --color-bg: #F7F6FB;          /* paper */
+  --color-bg-2: #ECEBF2;        /* paper-2: wells, footer */
+  --color-text: #2B2B39;        /* ink */
+  --color-muted: #5A5A6B;       /* ink-muted */
+  --color-accent: #E60000;      /* action + «зараз» */
+  --color-accent-hover: #BF0000;
+  --color-on-accent: #FFFFFF;
+  --color-accent-ink: var(--color-on-accent); /* text on the red action fill */
+  --color-time: #C7EAA0;        /* lesson bars */
+  --color-field: #2B2B39;       /* official block */
+  --color-on-field: #F7F6FB;
+  --color-on-field-muted: #B9B9C8;
+  --color-edge: #8A8A9C;        /* field edges, chips, dashed */
+  --color-rule: #D6D5E0;        /* hairlines, decoration */
+  --color-focus: #2B2B39;
+  --color-focus-on-field: #C7EAA0;
+
+  /* Type */
+  --font-display: "Fixel Display", "Fixel Fallback", system-ui, sans-serif;
+  --font-body: "Fixel Text", "Fixel Fallback", system-ui, sans-serif;
+  --fs-h1: clamp(2.25rem, 1.6rem + 2.9vw, 4rem);
+  --fs-h2: clamp(2rem, 1.63rem + 1.6vw, 3rem);
+  --fs-h3: clamp(1.25rem, 1.16rem + 0.4vw, 1.5rem);
+  --fs-lead: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.8125rem;
+  --lh-tight: 1.04;
+  --lh-head: 1.12;
+  --lh-body: 1.6;
+  --tracking-head: -0.02em;
+
+  /* Space: 4/8 scale */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 40px; --s-7: 64px; --s-8: 96px; --s-9: 144px;
+  --space: clamp(20px, 2px + 4.4vw, 64px);   /* page side margin: 20 (390) → 64 (1440) */
+  --gutter: clamp(16px, 13px + 0.8vw, 24px);
+  --container: 1360px;
+  --section-gap: clamp(64px, 40px + 5vw, 144px);
+
+  /* Shape */
+  --radius: 8px;
+  --radius-bar: 4px;
+  --radius-well: 16px;
+  --tap: 44px;
+  --btn-h: 48px;
+  --shadow-bar: 0 -6px 24px rgb(43 43 57 / 0.14);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-xs: 120ms;
+  --dur-s: 220ms;
+  --dur-m: 420ms;
+  --dur: 600ms;
+
+  /* Day scale 08:00–21:00 */
+  --day-start: 8;
+  --day-len: 13;
+
+  /* Header */
+  --header-h: 64px;
+  /* Breakpoints (used literally in media queries): 768 horizontal scale, 1024 desktop grid, 1200 full nav */
+}
+@media (min-width: 1024px) { :root { --header-h: 76px; } }
